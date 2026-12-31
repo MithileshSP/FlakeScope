@@ -1,0 +1,19 @@
+# Binaries and build outputs
+bin/
+dist/
+backend/flakescope
+backend/flakescope.exe
+*.exe
+*.out
+*.test
+
+# Coverage
+coverage.out
+*.cov
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
