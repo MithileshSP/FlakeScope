@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "client_run_id": "550e8400-e29b-41d4-a716-446655440000",
+  "started_at": "2027-01-01T10:00:00Z",
+  "finished_at": "2027-01-01T10:02:15.5Z",
+  "env": {
+    "os": "linux",
+    "arch": "amd64",
+    "toolchain_version": "go1.26.4",
+    "cpus": 8,
+    "git_commit": "abc123def456",
+    "git_dirty": false,
+    "go_mod_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go_sum_hash": ""
+  },
+  "config": {
+    "framework": "go",
+    "runs": 10,
+    "timeout": "10m0s",
+    "total_timeout": "30m0s",
+    "formats": [
+      "json",
+      "md"
+    ],
+    "run": "^TestA",
+    "no_race": false,
+    "no_isolate": false,
+    "no_shuffle": false,
+    "experiment_runs": 20,
+    "verbose": false,
+    "patterns": [
+      "./pkg/a/...",
+      "./pkg/b/..."
+    ]
+  },
+  "summaries": [
+    {
+      "id": {
+        "framework": "go",
+        "package": "example.com/pkg/a",
+        "name": "TestA/case_1"
+      },
+      "passes": 7,
+      "fails": 3,
+      "skips": 0,
+      "not_run": 0,
+      "verdict": "flaky"
+    },
+    {
+      "id": {
+        "framework": "go",
+        "package": "example.com/pkg/b",
+        "name": "TestB"
+      },
+      "passes": 10,
+      "fails": 0,
+      "skips": 0,
+      "not_run": 0,
+      "verdict": "stable"
+    }
+  ],
+  "findings": [
+    {
+      "id": {
+        "framework": "go",
+        "package": "example.com/pkg/a",
+        "name": "TestA/case_1"
+      },
+      "verdict": "flaky",
+      "evidence": [
+        {
+          "type": "baseline_mixed_results",
+          "detail": "passed 7/10 and failed 3/10 on identical code",
+          "experiment": "baseline",
+          "observed": 3,
+          "total": 10
+        },
+        {
+          "type": "shuffle_failure_rate",
+          "detail": "failed when run in shuffled order",
+          "experiment": "shuffle",
+          "observed": 4,
+          "total": 20
+        }
+      ],
+      "hypotheses": [
+        {
+          "category": "order_dependence",
+          "text": "Test may rely on state left behind by another test.",
+          "confidence": "medium",
+          "evidence_types": [
+            "baseline_mixed_results",
+            "shuffle_failure_rate"
+          ]
+        }
+      ],
+      "recommendations": [
+        {
+          "category": "isolation",
+          "text": "Reset shared package state in t.Cleanup."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "warning a",
+    "warning b"
+  ],
+  "partial": false
+}
